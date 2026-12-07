@@ -52,7 +52,7 @@ function pmproship_add_user_fields() {
 
 	// If the mailing address is hidden for every level, don't add the fields. An empty levels array would show them for all levels.
 	if ( ! empty( $all_levels ) && empty( $shipping_levels ) ) {
-		return;
+		return false;
 	}
 
 	// Add a user field group to put our fields into.
