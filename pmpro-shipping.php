@@ -176,6 +176,12 @@ function pmproship_pmpro_email_body( $body, $pmpro_email ) {
 		//if we have an order_id, we can get the user_id from the order
 		if( ! empty( $order_id ) ) {
 			$order = new MemberOrder( $order_id );
+
+			// Don't add the mailing address if it is hidden for the order's level.
+			if ( ! empty( $order->membership_id ) && ! empty( get_option( 'pmpro_shipping_hidden_level_' . $order->membership_id, false ) ) ) {
+				return $body;
+			}
+
 			//If the user id from the order is different from the user id from the email, we will use the user id from the order.
 			if( $user_id != $order->user_id ) {
 				$user_id = $order->user_id;
